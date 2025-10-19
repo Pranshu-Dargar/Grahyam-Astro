@@ -1,0 +1,33 @@
+{
+  "name": "grahyam-astro-server",
+  "version": "1.0.0",
+  "description": "Backend server for Grahyam Astro lead form using Express and MongoDB Atlas",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "grahyamastro",
+    "api",
+    "lead-form",
+    "backend"
+  ],
+  "author": "Pranshu",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^7.2.0",
+    "mongoose": "^8.19.1",
+    "nodemailer": "^6.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

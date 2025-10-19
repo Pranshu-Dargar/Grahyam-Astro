@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { font-family: 'Poppins', 'Inter', sans-serif; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input, button, select, textarea { font: inherit; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Poppins","Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tailwind v4 tokens */
+@theme {
+  --color-gold:#F1C338;
+  --color-black:#000000;
+  --color-white:#ffffff;
+  --color-gray-100:#1a1a1a;
+  --color-gray-200:#2a2a2a;
+  --color-gray-300:#3a3a3a;
+}
+
+/* Toast animation */
+@keyframes fade-in-out {
+  0% { opacity:0; transform: translateY(10px); }
+  10%,90% { opacity:1; transform: translateY(0); }
+  100% { opacity:0; transform: translateY(10px); }
+}
+.animate-fade-in-out { animation: fade-in-out 3.5s ease-in-out forwards; }
+
+/* ---------- Card & Field (DARK THEME) ---------- */
+.t-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+@media (min-width: 640px){ .t-card{ padding:28px; } }
+@media (min-width: 768px){ .t-card{ padding:32px; } }
+
+/* Make the form card black with gold accents */
+.t-card--dark {
+  background: #000;
+  border: 1px solid rgba(241,195,56,0.45);
+  box-shadow: 0 12px 36px rgba(241,195,56,0.18);
+  margin-bottom: 15px;
+}
+
+.t-group { margin-bottom: 18px; }
+
+.t-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(0,0,0,0.85);
+}
+.t-label--gold { color: #F1C338; }
+
+.t-help  { margin-top: 6px; font-size: 12px; color: rgba(0,0,0,0.6); }
+.t-help--gold { color: rgba(241,195,56,0.75); }
+
+.t-error { margin-top: 6px; font-size: 13px; color: #ff6b6b; }
+
+/* Input shell */
+.t-field {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.t-field--dark {
+  background: #0b0b0b;
+  border-color: rgba(241,195,56,0.45);
+}
+.t-field:focus-within {
+  border-color: #000;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.12);
+}
+.t-field--dark:focus-within {
+  border-color: #F1C338;
+  box-shadow: 0 0 0 4px rgba(241,195,56,0.25);
+}
+
+.t-field .t-prefix { display: none; } /* default */
+.t-field--with-prefix .t-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: rgba(241,195,56,0.85);
+  font-size: 0.9rem;
+  user-select: none;
+  border-right: 1px solid rgba(241,195,56,0.35);
+}
+
+.t-control {
+  flex: 1 1 auto;
+  height: 100%;
+  border: 0;
+  outline: none;
+  padding: 0 14px;
+  background: transparent;
+  color: #000;
+  font: inherit;
+}
+.t-control--gold {
+  color: #F1C338;
+}
+.t-control--gold::placeholder {
+  color: rgba(241,195,56,0.55);
+}
+
+/* Buttons */
+.t-btn {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transition: opacity .2s ease, transform .06s ease;
+  cursor: pointer;
+}
+.t-btn--gold {
+  background: #F1C338;
+  color: #000;
+}
+.t-btn:hover { opacity: 0.95; }
+.t-btn:active { opacity: 0.9; transform: translateY(1px); }
+.t-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.t-card-footer { margin-top: 10px; text-align: center; font-size: 12px; color: rgba(0,0,0,0.65); }
+.t-card-footer--gold { color: rgba(241,195,56,0.8); }
+
+/* ---------- react-phone-input-2 theming (gold on black) ---------- */
+.phone-container {
+  width: 100%;
+}
+.phone-field .react-tel-input {
+  width: 100%;
+}
+.phone-input {
+  width: 100% !important;
+  height: 46px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(241,195,56,0.45) !important;
+  padding-left: 52px !important; /* space for flag & code */
+  background: #0b0b0b !important;
+  color: #F1C338 !important;
+}
+.phone-input::placeholder {
+  color: rgba(241,195,56,0.55) !important;
+}
+.phone-button {
+  background: #0b0b0b !important;
+  border: 1px solid rgba(241,195,56,0.45) !important;
+  /* border-right: none !important; */
+  border-radius: 12px 0 0 12px !important;
+}
+.react-tel-input .flag-dropdown.open .selected-flag {
+  background: #0b0b0b !important;
+}
+.phone-dropdown {
+  background: #000 !important;
+  color: #F1C338 !important;
+  border: 1px solid rgba(241,195,56,0.45) !important;
+}
+.react-tel-input .country-list .country.highlight {
+  background: rgba(241,195,56,0.15) !important;
+}
+.react-tel-input .selected-flag .arrow {
+  border-top: 4px solid #F1C338 !important;
+}
+/* Date input icon tint for dark theme */
+.t-control--date::-webkit-calendar-picker-indicator {
+  filter: invert(74%) sepia(57%) saturate(604%) hue-rotate(2deg) brightness(100%) contrast(96%);
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.t-control--date {
+  /* ensures the date text shows in gold on dark field */
+  color: #F1C338;
+}
+
